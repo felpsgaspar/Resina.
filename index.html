@@ -196,8 +196,10 @@ src="https://www.facebook.com/tr?id=2322081905251660&ev=PageView&noscript=1"
     will-change:transform;
   }
   @keyframes esteira{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  .carousel.pausa .grid,
-  .carousel:hover .grid{animation-play-state:paused}
+  .carousel.pausa .grid{animation-play-state:paused}
+  @media (hover:hover) and (pointer:fine){
+    .carousel:hover .grid{animation-play-state:paused}
+  }
   .t{
     flex:0 0 min(80vw,310px);margin-right:18px;
     background:#fff;border:1px solid var(--line);border-radius:16px;
@@ -536,10 +538,10 @@ src="https://www.facebook.com/tr?id=2322081905251660&ev=PageView&noscript=1"
   window.addEventListener('resize', ajusta);
   window.addEventListener('load', ajusta);
 
-  // no celular: toque segura a esteira e ela volta a andar depois de alguns segundos
+  // celular: o toque segura a esteira e ela volta a andar sozinha depois de ~2,5 s
   var t;
-  function segura() { box.classList.add('pausa'); clearTimeout(t); }
-  function solta() { clearTimeout(t); t = setTimeout(function () { box.classList.remove('pausa'); }, 3000); }
+  function segura() { box.classList.add('pausa'); clearTimeout(t); t = setTimeout(solta, 6000); }
+  function solta() { clearTimeout(t); t = setTimeout(function () { box.classList.remove('pausa'); }, 2500); }
   box.addEventListener('touchstart', segura, { passive: true });
   box.addEventListener('touchend', solta, { passive: true });
   box.addEventListener('touchcancel', solta, { passive: true });
