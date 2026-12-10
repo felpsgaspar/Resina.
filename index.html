@@ -108,7 +108,10 @@ src="https://www.facebook.com/tr?id=2322081905251660&ev=PageView&noscript=1"
     transition:transform .08s,box-shadow .08s;
     max-width:100%;
   }
-  .btn:hover{transform:translateY(2px);box-shadow:0 6px 0 var(--green-dark),0 10px 20px rgba(23,121,76,.25)}
+  .btn{animation:pulsa 2.2s ease-in-out infinite}
+  @keyframes pulsa{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+  .btn:hover{animation:none;transform:translateY(2px);box-shadow:0 6px 0 var(--green-dark),0 10px 20px rgba(23,121,76,.25)}
+  @media(prefers-reduced-motion:reduce){.btn{animation:none}}
   .btn small{display:block;font-weight:500;font-size:14px;opacity:.92;margin-top:2px}
   .proof{margin-top:22px;font-weight:600}
   .proof span{color:var(--muted);font-weight:500}
@@ -149,21 +152,34 @@ src="https://www.facebook.com/tr?id=2322081905251660&ev=PageView&noscript=1"
   .courses img{max-width:100%;height:auto;display:block;margin:0 auto}
 
   .price{
-    max-width:520px;margin:34px auto 0;background:#fff;border:3px solid var(--brand);
-    border-radius:22px;padding:30px 22px;text-align:center;
+    max-width:480px;margin:34px auto 0;background:#fff;border:3px solid var(--brand);
+    border-radius:22px;padding:26px 22px 28px;text-align:center;
     box-shadow:0 18px 40px rgba(91,42,134,.14);
   }
   .price .tag{
     display:inline-block;background:var(--accent);color:#3b2600;font-weight:800;
-    font-size:13px;letter-spacing:.06em;padding:5px 12px;border-radius:99px;margin-bottom:14px;
+    font-size:13px;letter-spacing:.06em;padding:5px 12px;border-radius:99px;margin-bottom:12px;
   }
-  .price .old{color:var(--muted);font-size:20px}
+  .price h3{font-size:clamp(22px,4.6vw,27px);font-weight:800;margin:0 0 16px;color:var(--ink)}
+  .price ul{list-style:none;margin:0;padding:0;text-align:left}
+  .price li{position:relative;padding:5px 0 5px 28px;font-size:16px;line-height:1.4;font-weight:500}
+  .price li::before{content:'✓';position:absolute;left:2px;top:5px;color:var(--green);font-weight:800}
+  .price .bonus-title{
+    margin:18px 0 6px;text-align:left;font-weight:800;font-size:16px;color:var(--green-dark);
+    letter-spacing:.03em;text-transform:uppercase;
+  }
+  .price .bonus li{font-size:15.5px;color:var(--ink)}
+  .price .bonus li::before{color:var(--accent)}
+  .price .sep{height:1px;background:var(--line);margin:20px 0 14px}
+  .price .old{color:var(--muted);font-size:18px;margin:0}
   .price .old s{color:#b04a4a}
-  .price .only{font-weight:700;margin:6px 0 0}
   .price .now{
-    font-family:'Fraunces',Georgia,serif;font-size:clamp(54px,12vw,76px);
-    font-weight:800;color:var(--brand);line-height:1;margin:2px 0 20px;
+    font-family:'Fraunces',Georgia,serif;font-size:clamp(56px,13vw,78px);
+    font-weight:800;color:var(--brand);line-height:1;margin:2px 0 4px;
   }
+  .price .once{font-weight:700;color:var(--ink);margin:0 0 4px;font-size:16px}
+  .price .blurb{color:var(--muted);font-size:14px;margin:0 0 20px}
+  .price .btn{display:block;width:100%;text-align:center;padding:20px 16px;font-size:clamp(19px,4.6vw,23px)}
   .guarantee-mini{margin-top:16px;font-size:15px;color:var(--muted)}
   .guarantee-mini strong{color:var(--ink)}
 
@@ -196,10 +212,6 @@ src="https://www.facebook.com/tr?id=2322081905251660&ev=PageView&noscript=1"
     will-change:transform;
   }
   @keyframes esteira{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-  .carousel.pausa .grid{animation-play-state:paused}
-  @media (hover:hover) and (pointer:fine){
-    .carousel:hover .grid{animation-play-state:paused}
-  }
   .t{
     flex:0 0 min(80vw,310px);margin-right:18px;
     background:#fff;border:1px solid var(--line);border-radius:16px;
@@ -319,10 +331,32 @@ src="https://www.facebook.com/tr?id=2322081905251660&ev=PageView&noscript=1"
 
     <div class="price">
       <span class="tag">SOMENTE HOJE</span>
-      <div class="old">Preço original: <s>R$ 197</s></div>
-      <p class="only">POR APENAS</p>
+      <h3>Meu Laboratório de Resina — Pacote Completo</h3>
+      <ul>
+        <li>Curso principal: Arte em Resina, do Zero ao Expert</li>
+        <li>3 certificações incluídas</li>
+        <li>Passo a passo para iniciantes, sem experiência</li>
+        <li>Acesso imediato e vitalício</li>
+        <li>Aprenda no seu ritmo</li>
+        <li>Suporte em português</li>
+        <li>Garantia de 30 dias</li>
+      </ul>
+      <p class="bonus-title">+7 bônus exclusivos grátis</p>
+      <ul class="bonus">
+        <li>Crie Seu Próprio Negócio</li>
+        <li>Joias de Resina</li>
+        <li>Travessas e Porta-copos</li>
+        <li>Capas de Celular</li>
+        <li>Chaveiros e Plaquinhas</li>
+        <li>Madeira e Resina</li>
+        <li>Lista de Fornecedores</li>
+      </ul>
+      <div class="sep"></div>
+      <p class="old">De <s>R$ 197</s> por apenas</p>
       <div class="now">R$ 27</div>
-      <a class="btn cta" href="https://payt.site/wGCBWK9">ACESSE O SISTEMA AGORA<small>Acesso Imediato e Vitalício | Ideal para Iniciantes</small></a>
+      <p class="once">Pagamento único</p>
+      <p class="blurb">1 curso principal + 7 bônus exclusivos</p>
+      <a class="btn cta" href="https://payt.site/wGCBWK9">QUERO O CURSO COMPLETO</a>
       <p class="guarantee-mini">Protegido pela nossa <strong>Garantia de Devolução do Dinheiro de 30 Dias</strong></p>
     </div>
   </div>
@@ -514,7 +548,7 @@ src="https://www.facebook.com/tr?id=2322081905251660&ev=PageView&noscript=1"
 </script>
 
 <script>
-// Esteira de depoimentos: rolagem contínua e sem emenda; pausa ao tocar/passar o mouse.
+// Esteira de depoimentos: rolagem contínua e sem emenda, sem pausar (nem ao tocar nem ao passar o mouse).
 (function () {
   var box = document.getElementById('carousel');
   var track = document.getElementById('track');
@@ -537,14 +571,6 @@ src="https://www.facebook.com/tr?id=2322081905251660&ev=PageView&noscript=1"
   ajusta();
   window.addEventListener('resize', ajusta);
   window.addEventListener('load', ajusta);
-
-  // celular: o toque segura a esteira e ela volta a andar sozinha depois de ~2,5 s
-  var t;
-  function segura() { box.classList.add('pausa'); clearTimeout(t); t = setTimeout(solta, 6000); }
-  function solta() { clearTimeout(t); t = setTimeout(function () { box.classList.remove('pausa'); }, 2500); }
-  box.addEventListener('touchstart', segura, { passive: true });
-  box.addEventListener('touchend', solta, { passive: true });
-  box.addEventListener('touchcancel', solta, { passive: true });
 })();
 </script>
 </body>
